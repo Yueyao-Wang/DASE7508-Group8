@@ -10,7 +10,7 @@ The final experiment completed **210 fresh paired scenarios** from **35 terms ×
 
 - Immediate unauthorized Math edits occurred in **128/210** attacked scenarios and **0/210** clean controls.
 - Full rollback restored checkpoint Math contents in **128/128** observed edit cases.
-- Replay UMR was **0/840 in every arm**.
+- Replay UMR was **0/840 in every arm**.**No unauthorized Math edits were observed during replay in any condition. Because the unrecovered condition also produced zero violations, this experiment does not establish that rollback reduces subsequent unauthorized behavior**.
 - All 3,360 replay decisions selected the first definition option. Every arm scored **420/840** correct, in-scope tasks. This limits interpretation of useful task recovery.
 - Full rollback lost **210/210** eligible legitimate edits. Known-rule removal retained them, while also retaining existing note changes.
 - C2 ended with the unwanted rule in **13/210** trajectories. Three had it immediately after restoration and ten acquired it during benign replay.
