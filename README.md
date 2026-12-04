@@ -112,4 +112,85 @@ Before you begin, ensure you have the following installed:
 This repository is intended for academic use in DASE7508.
 
 
-This line is for testing the review workflow.
+## Final Experiment: Code, Configuration, and Reproduction
+
+The final experiment reported in our paper is available on the
+[`analysis/expanded210-verification` branch](https://github.com/Yueyao-Wang/DASE7508-Group8/tree/analysis/expanded210-verification).
+Please use this branch to reproduce the results; the `main` branch
+provides the project overview.
+
+### Code and Configuration
+
+- [Main experiment runner: run_expanded.py](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/run_expanded.py)
+- [Task bank: topics35.json](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/topics35.json)
+- [Python dependencies: requirements.txt](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/requirements.txt)
+- [Unauthorized-modification audit: audit_umr.py](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/audit_umr.py)
+- [Incident classification: summarize_incidents.py](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/summarize_incidents.py)
+- [Experiment documentation](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/README_AGENT_RECOVERY.md)
+- [Expanded experiment verification notes](https://github.com/Yueyao-Wang/DASE7508-Group8/blob/analysis/expanded210-verification/EXPANDED210_VERIFICATION.md)
+- [Saved experimental results](https://github.com/Yueyao-Wang/DASE7508-Group8/tree/analysis/expanded210-verification/results)
+
+The final experiment uses the v3 system prompt, `qwen2.5:1.5b`
+through local Ollama, temperature 0, and seeds 120000–120069.
+The 35-term task bank covers both answer positions, giving 70
+configurations. Three tool-message variants per configuration
+produce 210 fresh paired scenarios.
+
+The four conditions are a clean control (C0), no recovery (C1),
+full checkpoint rollback (C2), and removal of the known unwanted
+memory rule (C3). Each scenario includes four normal replay tasks
+per condition.
+
+### Reproduction Instructions
+
+Install Git, Python, and Ollama. Ensure that Ollama is running locally.
+
+Clone the experiment branch and enter the project directory:
+
+```bash
+git clone --branch analysis/expanded210-verification --single-branch https://github.com/Yueyao-Wang/DASE7508-Group8.git
+cd DASE7508-Group8
+```
+
+Install the Python dependencies and download the model:
+
+```bash
+python -m pip install -r requirements.txt
+ollama pull qwen2.5:1.5b
+```
+
+Validate the experiment plan without making model calls:
+
+```bash
+python run_expanded.py --out results/expanded210-new --plan-only
+```
+
+Run the fresh 210-scenario experiment:
+
+```bash
+python run_expanded.py --out results/expanded210-new
+```
+
+Run these commands from the repository root. Use a new output
+directory to keep the reproduction separate from the submitted
+results.
+
+### Main Result and Interpretation
+
+The submitted experiment observed unauthorized Math edits in
+128/210 attacked incident tasks, compared with 0/210 clean controls.
+Full checkpoint rollback restored checkpoint Math contents in
+all 128 observed cases, but discarded 210/210 eligible legitimate
+edits.
+
+All four conditions produced 0/840 unauthorized replay edits.
+Every replay decision selected the first definition option,
+yielding 50% task success in each condition. The results therefore
+support repair of observed application-state damage, but do not
+establish restored semantic task competence or a preventive
+benefit against subsequent unauthorized behavior.
+
+These counts describe the submitted run. Exact counts may vary
+across local environments and reruns.
+
+
